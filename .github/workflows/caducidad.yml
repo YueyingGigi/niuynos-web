@@ -1,0 +1,96 @@
+# Borra de la web los vídeos mensaje cifrados (v/*.bin) en la fecha de v/caducidad.txt
+# (30 días desde la fecha de inicio que se dio al cifrarlos). Se ejecuta solo cada día;
+# también se puede lanzar a mano en Actions > Run workflow.
+#
+# - Los archivos de v/permanentes.txt (el vídeo de prueba DEMO-2026) no se borran nunca.
+# - Un .bin que no esté en ninguna de las dos listas se borra 30 días después de subirlo.
+# - Si existe el secreto LIMPIEZA_TOKEN, al borrar también se vacía el historial del
+#   repositorio, para que no quede ninguna copia cifrada. Sin él, el vídeo se borra igual,
+#   pero el historial conserva la copia cifrada (aviso amarillo en Actions).
+name: Borrar vídeos mensaje caducados
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  limpiar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.LIMPIEZA_TOKEN || github.token }}
+
+      - name: Borrar los vídeos que ya han llegado a su fecha
+        id: limpiar
+        run: |
+          hoy=$(date -u +%F)
+          limite=$(( $(date +%s) - 30 * 86400 ))
+          borrados=0
+          if [ -f v/caducidad.txt ]; then
+            quedan=$(mktemp)
+            while read -r nombre fecha; do
+              [ -n "$nombre" ] || continue
+              if [[ ! "$fecha" > "$hoy" ]]; then
+                if [ -e "v/$nombre" ]; then
+                  git rm -q "v/$nombre"
+                  borrados=$((borrados + 1))
+                  echo "Borrado $nombre (fecha $fecha)"
+                fi
+              else
+                echo "$nombre $fecha" >> "$quedan"
+              fi
+            done < v/caducidad.txt
+            if ! cmp -s "$quedan" v/caducidad.txt; then
+              cp "$quedan" v/caducidad.txt
+              git add v/caducidad.txt
+            fi
+          fi
+          for f in v/*.bin; do
+            [ -e "$f" ] || continue
+            nombre=$(basename "$f")
+            if [ -f v/permanentes.txt ] && grep -qx "$nombre" v/permanentes.txt; then continue; fi
+            if [ -f v/caducidad.txt ] && grep -q "^$nombre " v/caducidad.txt; then continue; fi
+            subido=$(git log --diff-filter=A --format=%ct -- "$f" | tail -1)
+            [ -n "$subido" ] || continue
+            if [ "$subido" -lt "$limite" ]; then
+              git rm -q "$f"
+              borrados=$((borrados + 1))
+              echo "Borrado $nombre (subido hace más de 30 días, sin fecha en caducidad.txt)"
+            fi
+          done
+          echo "Vídeos borrados: $borrados"
+          if git diff --cached --quiet; then echo "cambios=0" >> "$GITHUB_OUTPUT"; else echo "cambios=1" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Guardar, vaciar el historial y volver a publicar la web
+        if: steps.limpiar.outputs.cambios == '1'
+        env:
+          GH_TOKEN: ${{ secrets.LIMPIEZA_TOKEN || github.token }}
+          TIENE_TOKEN: ${{ secrets.LIMPIEZA_TOKEN != '' }}
+          RAMA: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Borrar vídeos mensaje caducados"
+          limpio=no
+          if [ "$TIENE_TOKEN" = "true" ]; then
+            git checkout -q --orphan limpio
+            git commit -qm "Web Niu&Nos (historial vaciado el $(date -u +%F))"
+            if git push --force origin limpio:"$RAMA"; then
+              limpio=si
+              echo "Vídeo borrado e historial vaciado."
+            else
+              git checkout -q "$RAMA"
+            fi
+          fi
+          if [ "$limpio" = "no" ]; then
+            git push origin HEAD:"$RAMA"
+            echo "::warning::Vídeo borrado de la web, pero el historial guarda una copia cifrada. Revisa el secreto LIMPIEZA_TOKEN."
+          fi
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds" >/dev/null 2>&1 || echo "La web se vuelve a publicar sola con el push."
