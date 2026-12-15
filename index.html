@@ -23,7 +23,7 @@
 <style>
   @font-face {
     font-family: "Bryndan Write";
-    src: url("assets/font-01-869347dcaa.ttf") format("truetype");
+    src: url("assets/font-869347dcaa.ttf") format("truetype");
     font-weight: 400;
     font-style: normal;
     font-display: swap;
@@ -158,9 +158,9 @@
   .hero { position: relative; overflow: hidden; }
   .hero-track { display: flex; transition: transform .7s cubic-bezier(.65,0,.35,1); }
   .slide { min-width: 100%; min-height: min(74vh, 620px); position: relative; display: grid; place-items: center; padding: clamp(32px, 6vw, 56px) 24px; text-align: center; isolation: isolate; background-size: cover; background-position: center; }
-  .slide[data-bg="1"] { background-image: url("assets/image-02-d475bb7efb.jpg"); }
-  .slide[data-bg="2"] { background-image: url("assets/image-03-f34bbbd381.jpg"); }
-  .slide[data-bg="3"] { background-image: url("assets/image-04-4b249c9f3a.jpg"); }
+  .slide[data-bg="1"] { background-image: url("assets/image-d475bb7efb.jpg"); }
+  .slide[data-bg="2"] { background-image: url("assets/image-f34bbbd381.jpg"); }
+  .slide[data-bg="3"] { background-image: url("assets/image-4b249c9f3a.jpg"); }
   .slide::before { content: ""; position: absolute; inset: 0; z-index: 0; background: linear-gradient(180deg, rgba(32,29,27,.15) 0%, rgba(32,29,27,.32) 100%); }
   .slide-content { position: relative; z-index: 2; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 14px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); padding: clamp(28px, 4vw, 44px) clamp(24px, 4vw, 40px); border-radius: 26px; box-shadow: 0 24px 60px -24px rgba(0,0,0,.4); }
   .eyebrow { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--primary-strong); font-weight: 600; }
@@ -427,6 +427,9 @@
   .portal-qr img { width: 100%; border-radius: 8px; }
   .portal-qr p { font-size: 0.82rem; color: var(--text-muted); margin-top: 12px; }
   .portal-form { display: flex; flex-direction: column; gap: 14px; max-width: 420px; }
+  .portal-msg { margin: 0; min-height: 1.3em; font-size: 0.9rem; line-height: 1.45; color: color-mix(in srgb, var(--coral-deep) 60%, var(--text)); }
+  .portal-msg:empty { display: none; }
+  .portal-form .cta:disabled { opacity: .65; cursor: progress; }
   .portal-form input { padding: 13px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 0.95rem; font-family: inherit; }
   .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(20,18,16,.6); z-index: 200; align-items: center; justify-content: center; padding: 24px; }
   .modal-overlay.open { display: flex; }
@@ -437,6 +440,23 @@
   .modal-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(255,255,255,.9); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; display: grid; place-items: center; z-index: 2; }
   .modal-video { background: #000; padding: 0; max-width: 420px; }
   .modal-video video { width: 100%; display: block; border-radius: 20px; max-height: 80vh; }
+  /* Vídeo del portal: se adapta a la orientación del vídeo y de la pantalla */
+  #video-modal .modal-video { overflow: hidden; display: flex; flex-direction: column; }
+  #video-modal .modal-video video { border-radius: 0; object-fit: contain; background: #000; }
+  #video-modal.is-landscape .modal-video { max-width: min(960px, 100%); }
+  .video-bar { display: flex; justify-content: center; padding: 12px 12px 14px; }
+  .video-bar[hidden] { display: none; }
+  .video-rotate { display: inline-flex; align-items: center; gap: 8px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; padding: 9px 18px; font: inherit; font-size: 0.9rem; cursor: pointer; }
+  .video-rotate:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (orientation: landscape) and (max-height: 500px) {
+    #video-modal { padding: 0; }
+    #video-modal .modal-video { max-width: none; width: 100vw; height: 100vh; height: 100dvh; max-height: none; border-radius: 0; }
+    #video-modal .modal-video video { width: 100%; height: 100%; max-height: none; }
+    #video-modal .video-bar { display: none; }
+  }
+  #video-modal .modal-video:fullscreen { max-width: none; width: 100vw; height: 100vh; border-radius: 0; }
+  #video-modal .modal-video:fullscreen video { width: 100%; height: 100%; max-height: none; }
+  #video-modal .modal-video:fullscreen .video-bar { display: none; }
   .share-thanks { color: var(--sage-deep); font-weight: 600; margin-top: 10px; }
   .rating-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 12px; }
   .rating-row label { font-size: 0.9rem; }
@@ -804,7 +824,7 @@
         <a href="#refugio-blog" class="cta outline-accent" data-nav="refugio" data-tab="blog">Descubre nuestra historia →</a>
       </div>
       <div class="photo-wrap">
-        <img class="main" src="assets/image-05-4b0ef2dacf.jpg" alt="Madre y bebé en un momento de calma">
+        <img class="main" src="assets/image-4b0ef2dacf.jpg" alt="Madre y bebé en un momento de calma">
       </div>
     </div>
   </section>
@@ -819,7 +839,7 @@
       </div>
       <div class="tiers">
         <div class="tier">
-          <div class="tier-img"><img src="assets/image-06-2f9d1ae0d9.jpg" alt="Gift Box Pequeña pausa"></div>
+          <div class="tier-img"><img src="assets/image-2f9d1ae0d9.jpg" alt="Gift Box Pequeña pausa"></div>
           <p class="tier-name">Pequeña pausa</p>
           <p class="tier-price">35 €</p>
           <p class="tier-desc">Kit básico, para un respiro.</p>
@@ -831,7 +851,7 @@
           <button class="cta sage" data-tier="Pequeña pausa, 35 €">Elegir este momento</button>
         </div>
         <div class="tier featured">
-          <div class="tier-img"><img src="assets/image-07-b7bb90464c.jpg" alt="Gift Box Dulces sueños"></div>
+          <div class="tier-img"><img src="assets/image-b7bb90464c.jpg" alt="Gift Box Dulces sueños"></div>
           <span class="tier-badge">La más elegida</span>
           <p class="tier-name">Dulces sueños</p>
           <p class="tier-price">58 €<span> / calma nocturna</span></p>
@@ -845,7 +865,7 @@
           <button class="cta sage" data-tier="Dulces sueños, 58 €">Elegir este momento</button>
         </div>
         <div class="tier">
-          <div class="tier-img"><img src="assets/image-08-9409ed4dba.jpg" alt="Gift Box El refugio total"></div>
+          <div class="tier-img"><img src="assets/image-9409ed4dba.jpg" alt="Gift Box El refugio total"></div>
           <p class="tier-name">El refugio total</p>
           <p class="tier-price">109 €</p>
           <p class="tier-desc">Kit premium, la experiencia completa.</p>
@@ -863,8 +883,8 @@
         </div>
         <div class="tier diy" id="diy-btn" title="Pasa el ratón para ver la caja abierta">
           <div class="tier-img">
-            <img class="closed" src="assets/image-09-98fdf07780.jpg" alt="Crea tu nido">
-            <img class="open" src="assets/image-10-682047987b.jpg" alt="Crea tu nido, abierta">
+            <img class="closed" src="assets/image-98fdf07780.jpg" alt="Crea tu nido">
+            <img class="open" src="assets/image-682047987b.jpg" alt="Crea tu nido, abierta">
           </div>
           <p class="tier-name">Crea tu nido</p>
           <p class="tier-price">Desde 39 €</p>
@@ -883,7 +903,7 @@
         <p class="body">Creamos Niu&amp;Nos para ser más que una tienda. Únete a nuestro canal exclusivo en Instagram para recibir apoyo real y compartir experiencias.</p>
         <button class="cta" id="tribu-btn" style="background:var(--ink);color:#fff">Unirme a la tribu</button>
       </div>
-      <div class="community-photo"><img src="assets/image-11-852c25806f.jpg" alt="Comunidad de madres Niu&amp;Nos"></div>
+      <div class="community-photo"><img src="assets/image-852c25806f.jpg" alt="Comunidad de madres Niu&amp;Nos"></div>
     </div>
   </section>
 
@@ -896,7 +916,7 @@
       </div>
       <div class="hscroll">
         <div class="ritual-card">
-          <div class="ritual-photo"><img src="assets/image-12-1bac1da002.jpg" alt="El árbitro del destino">
+          <div class="ritual-photo"><img src="assets/image-1bac1da002.jpg" alt="El árbitro del destino">
             <div class="ritual-add"><button class="cta ghost small" data-add="El árbitro del destino">Añadir al carrito</button></div>
           </div>
           <h3>El árbitro del destino</h3>
@@ -904,7 +924,7 @@
           <p class="ritual-price">5,90 €</p>
         </div>
         <div class="ritual-card">
-          <div class="ritual-photo"><img src="assets/image-13-ff50a48d56.jpg" alt="Amuleto del bosque">
+          <div class="ritual-photo"><img src="assets/image-ff50a48d56.jpg" alt="Amuleto del bosque">
             <div class="ritual-add"><button class="cta ghost small" data-add="Amuleto del bosque">Añadir al carrito</button></div>
           </div>
           <h3>Amuleto del bosque</h3>
@@ -912,7 +932,7 @@
           <p class="ritual-price">12,90 €</p>
         </div>
         <div class="ritual-card">
-          <div class="ritual-photo"><img src="assets/image-14-e12ed39847.jpg" alt="Susurro de la naturaleza">
+          <div class="ritual-photo"><img src="assets/image-e12ed39847.jpg" alt="Susurro de la naturaleza">
             <div class="ritual-add"><button class="cta ghost small" data-add="Susurro de la naturaleza">Añadir al carrito</button></div>
           </div>
           <h3>Susurro de la naturaleza</h3>
@@ -920,7 +940,7 @@
           <p class="ritual-price">19,90 €</p>
         </div>
         <div class="ritual-card">
-          <div class="ritual-photo"><img src="assets/image-15-cd611d28d8.jpg" alt="Esferas de equilibrio">
+          <div class="ritual-photo"><img src="assets/image-cd611d28d8.jpg" alt="Esferas de equilibrio">
             <div class="ritual-add"><button class="cta ghost small" data-add="Esferas de equilibrio">Añadir al carrito</button></div>
           </div>
           <h3>Esferas de equilibrio</h3>
@@ -928,7 +948,7 @@
           <p class="ritual-price">15,90 €</p>
         </div>
         <div class="ritual-card">
-          <div class="ritual-photo"><img src="assets/image-16-1aec35fe1d.jpg" alt="Nube de silencio">
+          <div class="ritual-photo"><img src="assets/image-1aec35fe1d.jpg" alt="Nube de silencio">
             <div class="ritual-add"><button class="cta ghost small" data-add="Nube de silencio">Añadir al carrito</button></div>
           </div>
           <h3>Nube de silencio</h3>
@@ -947,27 +967,27 @@
         <div class="collections-scroll-col">
           <div class="hscroll collections-hscroll">
             <div class="collection-item">
-              <div class="collection-circle"><img src="assets/image-17-d8a0e16461.jpg" alt="Sueño de lavanda"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
+              <div class="collection-circle"><img src="assets/image-d8a0e16461.jpg" alt="Sueño de lavanda"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
               <h3>Sueño de lavanda</h3>
               <p>Calma y descanso.</p>
             </div>
             <div class="collection-item">
-              <div class="collection-circle"><img src="assets/image-18-c398140cd7.jpg" alt="Búsqueda a la naturaleza"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
+              <div class="collection-circle"><img src="assets/image-c398140cd7.jpg" alt="Búsqueda a la naturaleza"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
               <h3>Búsqueda a la naturaleza</h3>
               <p>Frescura botánica.</p>
             </div>
             <div class="collection-item">
-              <div class="collection-circle"><img src="assets/image-19-75d5783647.jpg" alt="Brisa de limón"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
+              <div class="collection-circle"><img src="assets/image-75d5783647.jpg" alt="Brisa de limón"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
               <h3>Brisa de limón</h3>
               <p>Alegría y luz.</p>
             </div>
             <div class="collection-item">
-              <div class="collection-circle"><img src="assets/image-20-9181ef3953.jpg" alt="Dulce cereza"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
+              <div class="collection-circle"><img src="assets/image-9181ef3953.jpg" alt="Dulce cereza"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
               <h3>Dulce cereza</h3>
               <p>El primer amor.</p>
             </div>
             <div class="collection-item">
-              <div class="collection-circle"><img src="assets/image-21-321764a4ad.jpg" alt="Nube de bambú"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
+              <div class="collection-circle"><img src="assets/image-321764a4ad.jpg" alt="Nube de bambú"><div class="collection-reveal"><span>Descubre la colección</span></div></div>
               <h3>Nube de bambú</h3>
               <p>Suavidad ultra-absorbente.</p>
             </div>
@@ -993,21 +1013,21 @@
       </div>
       <div class="journal-grid">
         <article class="journal-card" data-nav="refugio" data-tab="blog">
-          <div class="journal-img"><img src="assets/image-22-1b30135ef4.jpg" alt="Autocuidado"></div>
+          <div class="journal-img"><img src="assets/image-1b30135ef4.jpg" alt="Autocuidado"></div>
           <p class="journal-tag">AUTOCUIDADO</p>
           <h3>La culpa no vive aquí: abrazando la maternidad imperfecta</h3>
           <p>Ser compasiva con una misma es el mejor regalo que una madre puede hacerle a su bebé.</p>
           <span class="link-underline">Leer más</span>
         </article>
         <article class="journal-card" data-nav="refugio" data-tab="blog">
-          <div class="journal-img"><img src="assets/image-23-ecc50a5d68.jpg" alt="Crianza"></div>
+          <div class="journal-img"><img src="assets/image-ecc50a5d68.jpg" alt="Crianza"></div>
           <p class="journal-tag">CRIANZA</p>
           <h3>El tacto como lenguaje: el poder de la piel con piel</h3>
           <p>La ciencia detrás de las texturas naturales y cómo el contacto físico reduce el estrés en los recién nacidos.</p>
           <span class="link-underline">Leer más</span>
         </article>
         <article class="journal-card" data-nav="refugio" data-tab="blog">
-          <div class="journal-img"><img src="assets/image-24-248a067aae.jpg" alt="Rituales"></div>
+          <div class="journal-img"><img src="assets/image-248a067aae.jpg" alt="Rituales"></div>
           <p class="journal-tag">RITUALES</p>
           <h3>Rituales de noche: creando paz antes de dormir</h3>
           <p>Pequeños gestos para desconectar del caos del día y preparar el cuerpo para un descanso profundo.</p>
@@ -1022,19 +1042,19 @@
       </div>
       <div class="journal-grid">
         <article class="journal-card" data-nav="refugio" data-tab="videos">
-          <div class="journal-img"><video controls muted playsinline preload="metadata" src="assets/video-25-58f2f0f435.mp4"></video></div>
+          <div class="journal-img"><video controls muted playsinline preload="metadata" src="assets/video-58f2f0f435.mp4"></video></div>
           <p class="journal-tag">COMUNIDAD</p>
           <h3>Marta</h3>
           <p>Un mensaje real, compartido para acompañar a otra mamá. <span class="who-meta">compartido hace 2 semanas</span></p>
         </article>
         <article class="journal-card" data-nav="refugio" data-tab="videos">
-          <div class="journal-img"><video controls muted playsinline preload="metadata" src="assets/video-26-e8b9063e3c.mp4"></video></div>
+          <div class="journal-img"><video controls muted playsinline preload="metadata" src="assets/video-e8b9063e3c.mp4"></video></div>
           <p class="journal-tag">COMUNIDAD</p>
           <h3>Irene</h3>
           <p>Un mensaje real, compartido para acompañar a otra mamá. <span class="who-meta">compartido hace 1 mes</span></p>
         </article>
         <article class="journal-card" data-nav="refugio" data-tab="videos">
-          <div class="journal-img"><video controls muted playsinline preload="metadata" src="assets/video-27-39174d06a5.mp4"></video></div>
+          <div class="journal-img"><video controls muted playsinline preload="metadata" src="assets/video-39174d06a5.mp4"></video></div>
           <p class="journal-tag">COMUNIDAD</p>
           <h3>Noa</h3>
           <p>Un mensaje real, compartido para acompañar a otra mamá. <span class="who-meta">compartido hace 3 días</span></p>
@@ -1063,7 +1083,7 @@
             <p class="who">Lucía M.</p>
           </div>
         </div>
-        <div class="testi-photo"><img src="assets/image-28-148683cba9.jpg" alt="Testimonio de Lucía M."></div>
+        <div class="testi-photo"><img src="assets/image-148683cba9.jpg" alt="Testimonio de Lucía M."></div>
         <div class="testi-card2">
           <div>
             <svg class="quote-icon" width="32" height="26" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M0 32V19.2C0 12.8 1.6 7.73333 4.8 4C8 0.266667 12.2667 -1.06667 17.6 0.8L16 6.4C13.6 7.2 11.7333 8.66667 10.4 10.8C9.06667 12.9333 8.4 15.3333 8.4 18V20H18V32H0ZM22 32V19.2C22 12.8 23.6 7.73333 26.8 4C30 0.266667 34.2667 -1.06667 39.6 0.8L38 6.4C35.6 7.2 33.7333 8.66667 32.4 10.8C31.0667 12.9333 30.4 15.3333 30.4 18V20H40V32H22Z" fill="currentColor"/></svg>
@@ -1074,7 +1094,7 @@
             <p class="who">Carla R.</p>
           </div>
         </div>
-        <div class="testi-photo"><img src="assets/image-29-806c593976.jpg" alt="Testimonio de Carla R."></div>
+        <div class="testi-photo"><img src="assets/image-806c593976.jpg" alt="Testimonio de Carla R."></div>
         <div class="testi-card2">
           <div>
             <svg class="quote-icon" width="32" height="26" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M0 32V19.2C0 12.8 1.6 7.73333 4.8 4C8 0.266667 12.2667 -1.06667 17.6 0.8L16 6.4C13.6 7.2 11.7333 8.66667 10.4 10.8C9.06667 12.9333 8.4 15.3333 8.4 18V20H18V32H0ZM22 32V19.2C22 12.8 23.6 7.73333 26.8 4C30 0.266667 34.2667 -1.06667 39.6 0.8L38 6.4C35.6 7.2 33.7333 8.66667 32.4 10.8C31.0667 12.9333 30.4 15.3333 30.4 18V20H40V32H22Z" fill="currentColor"/></svg>
@@ -1085,7 +1105,7 @@
             <p class="who">Elena S.</p>
           </div>
         </div>
-        <div class="testi-photo"><img src="assets/image-30-b668c8cdac.jpg" alt="Testimonio de Elena S."></div>
+        <div class="testi-photo"><img src="assets/image-b668c8cdac.jpg" alt="Testimonio de Elena S."></div>
         <div class="testi-card2">
           <div>
             <svg class="quote-icon" width="32" height="26" viewBox="0 0 40 32" fill="none" aria-hidden="true"><path d="M0 32V19.2C0 12.8 1.6 7.73333 4.8 4C8 0.266667 12.2667 -1.06667 17.6 0.8L16 6.4C13.6 7.2 11.7333 8.66667 10.4 10.8C9.06667 12.9333 8.4 15.3333 8.4 18V20H18V32H0ZM22 32V19.2C22 12.8 23.6 7.73333 26.8 4C30 0.266667 34.2667 -1.06667 39.6 0.8L38 6.4C35.6 7.2 33.7333 8.66667 32.4 10.8C31.0667 12.9333 30.4 15.3333 30.4 18V20H40V32H22Z" fill="currentColor"/></svg>
@@ -1096,7 +1116,7 @@
             <p class="who">Sofía V.</p>
           </div>
         </div>
-        <div class="testi-photo"><img src="assets/image-31-146150b787.jpg" alt="Testimonio de Sofía V."></div>
+        <div class="testi-photo"><img src="assets/image-146150b787.jpg" alt="Testimonio de Sofía V."></div>
       </div>
       <div class="testi-nav">
         <button id="testi-prev" aria-label="Ver anteriores"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
@@ -1187,7 +1207,7 @@
 
 <!-- ============ VISTA: GUÍA PARA GRABAR TU VÍDEO ============ -->
 <div id="view-guia">
-  <section class="page-hero" style="background-image:url('assets/image-32-ca7b14b4ae.jpg')">
+  <section class="page-hero" style="background-image:url('assets/image-ca7b14b4ae.jpg')">
     <div class="wrap">
       <a href="#top" class="back-link" data-nav="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg> Volver a Niu&amp;Nos</a>
       <h1>Guía para grabar tu vídeo mensaje</h1>
@@ -1267,7 +1287,7 @@
 
 <!-- ============ VISTA: EL REFUGIO (blog + vídeos de la comunidad) ============ -->
 <div id="view-refugio">
-  <section class="page-hero" style="background-image:url('assets/image-11-852c25806f.jpg')">
+  <section class="page-hero" style="background-image:url('assets/image-852c25806f.jpg')">
     <div class="wrap">
       <a href="#top" class="back-link" data-nav="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg> Volver a Niu&amp;Nos</a>
       <h1>El Refugio</h1>
@@ -1284,21 +1304,21 @@
       <div id="tab-blog" class="tab-panel">
         <div class="blog-grid">
           <article class="blog-card">
-            <div class="blog-img"><img src="assets/image-22-1b30135ef4.jpg" alt="Autocuidado"></div>
+            <div class="blog-img"><img src="assets/image-1b30135ef4.jpg" alt="Autocuidado"></div>
             <p class="blog-tag">Autocuidado</p>
             <h3>La culpa no vive aquí: abrazando la maternidad imperfecta</h3>
             <p>Ser compasiva con una misma es el mejor regalo que una madre puede hacerle a su bebé.</p>
             <a href="#" class="link-arrow" data-toast="El artículo completo llega con el blog en la próxima fase.">Leer más</a>
           </article>
           <article class="blog-card">
-            <div class="blog-img"><img src="assets/image-23-ecc50a5d68.jpg" alt="Crianza"></div>
+            <div class="blog-img"><img src="assets/image-ecc50a5d68.jpg" alt="Crianza"></div>
             <p class="blog-tag">Crianza</p>
             <h3>El tacto como lenguaje: el poder de la piel con piel</h3>
             <p>La ciencia detrás de las texturas naturales y cómo el contacto físico reduce el estrés en los recién nacidos.</p>
             <a href="#" class="link-arrow" data-toast="El artículo completo llega con el blog en la próxima fase.">Leer más</a>
           </article>
           <article class="blog-card">
-            <div class="blog-img"><img src="assets/image-24-248a067aae.jpg" alt="Rituales"></div>
+            <div class="blog-img"><img src="assets/image-248a067aae.jpg" alt="Rituales"></div>
             <p class="blog-tag">Rituales</p>
             <h3>Rituales de noche: creando paz antes de dormir</h3>
             <p>Pequeños gestos para desconectar del caos del día y preparar el cuerpo para un descanso profundo.</p>
@@ -1313,15 +1333,15 @@
         </div>
         <div class="video-grid">
           <div class="video-card">
-            <video controls muted playsinline preload="metadata" src="assets/video-25-58f2f0f435.mp4"></video>
+            <video controls muted playsinline preload="metadata" src="assets/video-58f2f0f435.mp4"></video>
             <p class="who">Marta · compartido hace 2 semanas</p>
           </div>
           <div class="video-card">
-            <video controls muted playsinline preload="metadata" src="assets/video-26-e8b9063e3c.mp4"></video>
+            <video controls muted playsinline preload="metadata" src="assets/video-e8b9063e3c.mp4"></video>
             <p class="who">Irene · compartido hace 1 mes</p>
           </div>
           <div class="video-card">
-            <video controls muted playsinline preload="metadata" src="assets/video-27-39174d06a5.mp4"></video>
+            <video controls muted playsinline preload="metadata" src="assets/video-39174d06a5.mp4"></video>
             <p class="who">Noa · compartido hace 3 días</p>
           </div>
         </div>
@@ -1332,7 +1352,7 @@
 
 <!-- ============ VISTA: PORTAL DE VÍDEO ============ -->
 <div id="view-portal">
-  <section class="page-hero" style="background-image:url('assets/image-32-ca7b14b4ae.jpg')">
+  <section class="page-hero" style="background-image:url('assets/image-ca7b14b4ae.jpg')">
     <div class="wrap">
       <a href="#top" class="back-link" data-nav="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg> Volver a Niu&amp;Nos</a>
       <h1>Tu portal de vídeo</h1>
@@ -1346,12 +1366,10 @@
           <h2>Introduce la contraseña de la caja</h2>
         </div>
         <div class="portal-form">
-          <input type="text" id="portal-password" placeholder="Cualquier texto funciona">
+          <input type="text" id="portal-password" placeholder="Ej.: K7MP-Q4RX" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Contraseña de la caja">
           <button class="cta" id="portal-unlock">Desbloquear vídeo</button>
-          <p class="demo-note">En un pedido real, la contraseña la escribe nuestro equipo en la caja.</p>
-        </div>
-        <div class="portal-video-holder" style="display:none">
-          <video id="portal-video-src" src="assets/video-33-1e0510891a.mp4" preload="none"></video>
+          <p class="portal-msg" id="portal-msg" role="status" aria-live="polite"></p>
+          <p class="demo-note">¿Solo quieres ver cómo funciona? Prueba con la contraseña <strong>DEMO-2026</strong>.</p>
         </div>
       </div>
   </section>
@@ -1371,6 +1389,9 @@
     <div class="modal-box modal-video">
       <button class="modal-close" id="video-modal-close" aria-label="Cerrar">&times;</button>
       <video id="portal-video" controls playsinline></video>
+      <div class="video-bar" id="video-bar" hidden>
+        <button type="button" class="video-rotate" id="video-rotate"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="11" rx="2"/><path d="M8 4.5a7 7 0 0 1 8 0"/><path d="M16 2.5v2h-2"/></svg>Ver en horizontal</button>
+      </div>
     </div>
   </div>
 
@@ -1404,21 +1425,21 @@
           <span class="pdp-counter" id="pdp-counter" aria-live="polite"></span>
         </div>
         <div class="pdp-thumbs">
-          <button class="pdp-thumb" data-style="verde" aria-label="Caja El refugio total abierta, estilo Hojas Verdes"><img src="assets/image-34-c9c7148d4b.webp" alt="Caja El refugio total abierta, estilo Hojas Verdes"></button>
-          <button class="pdp-thumb" data-style="lavanda" aria-label="Caja El refugio total abierta, estilo Pura Lavanda"><img src="assets/image-35-5928c313d0.webp" alt="Caja El refugio total abierta, estilo Pura Lavanda"></button>
-          <button class="pdp-thumb" data-style="verde" aria-label="Antifaz de sueño verde"><img src="assets/image-36-cb8b97b1ab.webp" alt="Antifaz de sueño verde"></button>
-          <button class="pdp-thumb" data-style="lavanda" aria-label="Antifaz de sueño rosa"><img src="assets/image-37-5b44229412.webp" alt="Antifaz de sueño rosa"></button>
-          <button class="pdp-thumb" data-style="verde" aria-label="Toalla de baño de bambú con árboles"><img src="assets/image-38-d23714d7f4.webp" alt="Toalla de baño de bambú con árboles"></button>
-          <button class="pdp-thumb" data-style="lavanda" aria-label="Toalla de baño de bambú con lunas y estrellas"><img src="assets/image-39-b7e79a2990.webp" alt="Toalla de baño de bambú con lunas y estrellas"></button>
-          <button class="pdp-thumb" data-style="verde" aria-label="Sujetachupetes Hojas Verdes"><img src="assets/image-40-d43a47fab0.webp" alt="Sujetachupetes Hojas Verdes"></button>
-          <button class="pdp-thumb" data-style="lavanda" aria-label="Sujetachupetes Pura Lavanda"><img src="assets/image-41-4305a1b452.webp" alt="Sujetachupetes Pura Lavanda"></button>
-          <button class="pdp-thumb" data-style="verde" aria-label="Muselina 28×28 cm Hojas Verdes"><img src="assets/image-42-ba32298d48.webp" alt="Muselina 28×28 cm Hojas Verdes"></button>
-          <button class="pdp-thumb" data-style="lavanda" aria-label="Muselina 28×28 cm Pura Lavanda"><img src="assets/image-43-216a36bb2b.webp" alt="Muselina 28×28 cm Pura Lavanda"></button>
-          <button class="pdp-thumb" data-style="both" aria-label="Sonajero natural de cáscara"><img src="assets/image-44-8e60ed690b.webp" alt="Sonajero natural de cáscara"></button>
-          <button class="pdp-thumb" data-style="verde" aria-label="Muselina cuadrada 60×60 cm Hojas Verdes"><img src="assets/image-45-73944d508f.webp" alt="Muselina cuadrada 60×60 cm Hojas Verdes"></button>
-          <button class="pdp-thumb" data-style="lavanda" aria-label="Muselina cuadrada 60×60 cm Pura Lavanda"><img src="assets/image-46-7732e6708c.webp" alt="Muselina cuadrada 60×60 cm Pura Lavanda"></button>
-          <button class="pdp-thumb" data-style="verde" aria-label="Muselina grande 120×120 cm Hojas Verdes"><img src="assets/image-47-b49661d13d.webp" alt="Muselina grande 120×120 cm Hojas Verdes"></button>
-          <button class="pdp-thumb" data-style="lavanda" aria-label="Muselina grande 120×120 cm Pura Lavanda"><img src="assets/image-48-e3a0d69a61.webp" alt="Muselina grande 120×120 cm Pura Lavanda"></button>
+          <button class="pdp-thumb" data-style="verde" aria-label="Caja El refugio total abierta, estilo Hojas Verdes"><img src="assets/image-c9c7148d4b.webp" alt="Caja El refugio total abierta, estilo Hojas Verdes"></button>
+          <button class="pdp-thumb" data-style="lavanda" aria-label="Caja El refugio total abierta, estilo Pura Lavanda"><img src="assets/image-5928c313d0.webp" alt="Caja El refugio total abierta, estilo Pura Lavanda"></button>
+          <button class="pdp-thumb" data-style="verde" aria-label="Antifaz de sueño verde"><img src="assets/image-cb8b97b1ab.webp" alt="Antifaz de sueño verde"></button>
+          <button class="pdp-thumb" data-style="lavanda" aria-label="Antifaz de sueño rosa"><img src="assets/image-5b44229412.webp" alt="Antifaz de sueño rosa"></button>
+          <button class="pdp-thumb" data-style="verde" aria-label="Toalla de baño de bambú con árboles"><img src="assets/image-d23714d7f4.webp" alt="Toalla de baño de bambú con árboles"></button>
+          <button class="pdp-thumb" data-style="lavanda" aria-label="Toalla de baño de bambú con lunas y estrellas"><img src="assets/image-b7e79a2990.webp" alt="Toalla de baño de bambú con lunas y estrellas"></button>
+          <button class="pdp-thumb" data-style="verde" aria-label="Sujetachupetes Hojas Verdes"><img src="assets/image-d43a47fab0.webp" alt="Sujetachupetes Hojas Verdes"></button>
+          <button class="pdp-thumb" data-style="lavanda" aria-label="Sujetachupetes Pura Lavanda"><img src="assets/image-4305a1b452.webp" alt="Sujetachupetes Pura Lavanda"></button>
+          <button class="pdp-thumb" data-style="verde" aria-label="Muselina 28×28 cm Hojas Verdes"><img src="assets/image-ba32298d48.webp" alt="Muselina 28×28 cm Hojas Verdes"></button>
+          <button class="pdp-thumb" data-style="lavanda" aria-label="Muselina 28×28 cm Pura Lavanda"><img src="assets/image-216a36bb2b.webp" alt="Muselina 28×28 cm Pura Lavanda"></button>
+          <button class="pdp-thumb" data-style="both" aria-label="Sonajero natural de cáscara"><img src="assets/image-8e60ed690b.webp" alt="Sonajero natural de cáscara"></button>
+          <button class="pdp-thumb" data-style="verde" aria-label="Muselina cuadrada 60×60 cm Hojas Verdes"><img src="assets/image-73944d508f.webp" alt="Muselina cuadrada 60×60 cm Hojas Verdes"></button>
+          <button class="pdp-thumb" data-style="lavanda" aria-label="Muselina cuadrada 60×60 cm Pura Lavanda"><img src="assets/image-7732e6708c.webp" alt="Muselina cuadrada 60×60 cm Pura Lavanda"></button>
+          <button class="pdp-thumb" data-style="verde" aria-label="Muselina grande 120×120 cm Hojas Verdes"><img src="assets/image-b49661d13d.webp" alt="Muselina grande 120×120 cm Hojas Verdes"></button>
+          <button class="pdp-thumb" data-style="lavanda" aria-label="Muselina grande 120×120 cm Pura Lavanda"><img src="assets/image-e3a0d69a61.webp" alt="Muselina grande 120×120 cm Pura Lavanda"></button>
         </div>
       </div>
       <div class="pdp-info">
@@ -1629,7 +1650,7 @@
 
 <!-- ============ VISTA: SORPRESA (QR Tipo B, caja para uso propio) ============ -->
 <div id="view-sorpresa">
-  <section class="page-hero" style="background-image:url('assets/image-49-356d8d6ccc.jpg')">
+  <section class="page-hero" style="background-image:url('assets/image-356d8d6ccc.jpg')">
     <div class="wrap">
       <a href="#top" class="back-link" data-nav="home"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg> Volver a Niu&amp;Nos</a>
       <h1>Algo más dentro de la caja</h1>
@@ -1657,13 +1678,13 @@
         <h2>Voces de otras madres</h2>
         <p>Miedos y ánimos de quienes ya pasaron por aquí.</p>
         <div class="sp-row">
-          <img class="sp-art" src="assets/image-50-70cf8bfc73.jpg" alt="Ilustración de una madre con una taza entre las manos">
+          <img class="sp-art" src="assets/image-70cf8bfc73.jpg" alt="Ilustración de una madre con una taza entre las manos">
           <div class="sp-player">
             <div class="sp-bars" id="sp-bars"><i style="--h:55%;animation-delay:-0.00s"></i><i style="--h:80%;animation-delay:-0.13s"></i><i style="--h:40%;animation-delay:-0.26s"></i><i style="--h:95%;animation-delay:-0.39s"></i><i style="--h:65%;animation-delay:-0.52s"></i><i style="--h:85%;animation-delay:-0.65s"></i><i style="--h:50%;animation-delay:-0.78s"></i><i style="--h:100%;animation-delay:-0.91s"></i><i style="--h:70%;animation-delay:-1.04s"></i><i style="--h:45%;animation-delay:-0.07s"></i><i style="--h:90%;animation-delay:-0.20s"></i><i style="--h:60%;animation-delay:-0.33s"></i><i style="--h:75%;animation-delay:-0.46s"></i><i style="--h:35%;animation-delay:-0.59s"></i><i style="--h:85%;animation-delay:-0.72s"></i><i style="--h:55%;animation-delay:-0.85s"></i><i style="--h:95%;animation-delay:-0.98s"></i><i style="--h:65%;animation-delay:-0.01s"></i><i style="--h:40%;animation-delay:-0.14s"></i><i style="--h:80%;animation-delay:-0.27s"></i><i style="--h:60%;animation-delay:-0.40s"></i><i style="--h:90%;animation-delay:-0.53s"></i><i style="--h:50%;animation-delay:-0.66s"></i><i style="--h:70%;animation-delay:-0.79s"></i></div>
             <div class="sp-progress"><span id="sp-prog"></span></div>
             <div class="sp-time"><span id="sp-cur">0:00</span> / <span id="sp-dur">0:37</span></div>
             <div class="row"><button class="cta" id="sp-play">▶ Escuchar</button></div>
-            <audio id="sp-audio" preload="auto" src="assets/audio-51-041f756219.mp3"></audio>
+            <audio id="sp-audio" preload="auto" src="assets/audio-041f756219.mp3"></audio>
           </div>
         </div>
         <div class="sp-actions"><button class="cta ghost" data-sp-done>He terminado</button></div>
@@ -1673,7 +1694,7 @@
         <p class="eyebrow">Te ha tocado</p>
         <h2>Un permiso para guardar</h2>
         <div class="sp-wall">
-          <img class="sp-wall-img" id="sp-wall-img" src="assets/image-52-ced76c57ab.jpg" alt="Fondo de pantalla de Niu&amp;Nos: No soy la mamá que hace todo perfecto, pero soy la que ama incluso cuando no puede más.">
+          <img class="sp-wall-img" id="sp-wall-img" src="assets/image-ced76c57ab.jpg" alt="Fondo de pantalla de Niu&amp;Nos: No soy la mamá que hace todo perfecto, pero soy la que ama incluso cuando no puede más.">
           <div>
             <p>Guárdala como fondo de pantalla y la verás cada vez que desbloquees el móvil.</p>
             <div class="sp-actions">
@@ -1690,16 +1711,16 @@
         <div id="sp-menu">
           <p>¿Cuánto tiempo tienes ahora?</p>
           <div class="sp-durations">
-            <button class="sp-dur" data-min="1"><img src="assets/image-53-2c1dcc684a.jpg" alt=""><span>1 minuto</span></button>
-            <button class="sp-dur" data-min="3"><img src="assets/image-54-58a7b7c3ec.jpg" alt=""><span>3 minutos</span></button>
-            <button class="sp-dur" data-min="5"><img src="assets/image-55-d984028810.jpg" alt=""><span>5 minutos</span></button>
+            <button class="sp-dur" data-min="1"><img src="assets/image-2c1dcc684a.jpg" alt=""><span>1 minuto</span></button>
+            <button class="sp-dur" data-min="3"><img src="assets/image-58a7b7c3ec.jpg" alt=""><span>3 minutos</span></button>
+            <button class="sp-dur" data-min="5"><img src="assets/image-d984028810.jpg" alt=""><span>5 minutos</span></button>
           </div>
         </div>
         <div id="sp-session" hidden>
           <div class="sp-breathe" id="sp-breathe"><div class="sp-circle" id="sp-circle">Inspira</div></div>
           <p class="sp-count" id="sp-count">1:00</p>
           <p class="sp-line" id="sp-line"></p>
-          <audio id="sp-guide" preload="auto" src="assets/audio-56-7e93c7410d.mp3"></audio>
+          <audio id="sp-guide" preload="auto" src="assets/audio-7e93c7410d.mp3"></audio>
           <div class="sp-actions" style="justify-content:center">
             <button class="cta small" id="sp-guide-start" hidden>▶ Escuchar la guía</button>
             <button class="cta small" id="sp-guide-toggle" hidden>⏸ Pausar</button>
@@ -2037,8 +2058,8 @@
   function generatePassword() {
     var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
     var out = '';
-    for (var i = 0; i < 6; i++) out += chars[Math.floor(Math.random() * chars.length)];
-    return out;
+    for (var i = 0; i < 8; i++) out += chars[Math.floor(Math.random() * chars.length)];
+    return out.slice(0, 4) + '-' + out.slice(4);
   }
   function makeVideoRecorder(o) {
     var stream = null;
@@ -2123,7 +2144,6 @@
   var portalPassword = document.getElementById('portal-password');
   var videoModal = document.getElementById('video-modal');
   var portalVideo = document.getElementById('portal-video');
-  var portalVideoSrc = document.getElementById('portal-video-src');
   var downloadModal = document.getElementById('download-modal');
   var watchCommunityModal = document.getElementById('watch-community-modal');
   var surveyInviteModal = document.getElementById('survey-invite-modal');
@@ -2138,12 +2158,98 @@
     closeModal(document.getElementById('portal-intro-modal'));
   });
 
-  document.getElementById('portal-unlock').addEventListener('click', function () {
-    if (!portalPassword.value.trim()) { showToast('Escribe cualquier código para probar la demo.'); return; }
-    portalVideo.src = portalVideoSrc.src;
-    openModal(videoModal);
-    portalVideo.play().catch(function () {});
+  /* Cada vídeo está cifrado con la contraseña de su caja (ver nuevo_video.py).
+     De la contraseña salen el nombre del archivo v/<hex>.bin y la clave AES-GCM:
+     sin la contraseña no se puede saber qué archivo es ni verlo. */
+  var PORTAL_SALT = 'niunos-portal-v1';
+  var PORTAL_ITER = 600000;
+  var portalUnlock = document.getElementById('portal-unlock');
+  var portalMsg = document.getElementById('portal-msg');
+  var portalBlob = null;
+  var portalBusy = false;
+  function portalNormalizar(t) { return t.toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+  function portalHex(buf) {
+    return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+  }
+  function abrirVideoCifrado(codigo) {
+    var enc = new TextEncoder();
+    var subtle = window.crypto.subtle;
+    var nombre;
+    return subtle.importKey('raw', enc.encode(codigo), 'PBKDF2', false, ['deriveBits'])
+      .then(function (base) {
+        return subtle.deriveBits({ name: 'PBKDF2', salt: enc.encode(PORTAL_SALT), iterations: PORTAL_ITER, hash: 'SHA-256' }, base, 384);
+      })
+      .then(function (bits) {
+        nombre = portalHex(bits.slice(0, 16));
+        return subtle.importKey('raw', bits.slice(16), 'AES-GCM', false, ['decrypt']);
+      })
+      .then(function (clave) {
+        return fetch('v/' + nombre + '.bin', { cache: 'no-store' }).then(function (r) {
+          if (r.status === 404) throw new Error('no-existe');
+          if (!r.ok) throw new Error('red');
+          return r.arrayBuffer();
+        }).then(function (buf) {
+          return subtle.decrypt({ name: 'AES-GCM', iv: buf.slice(0, 12) }, clave, buf.slice(12));
+        });
+      });
+  }
+  function desbloquearVideo() {
+    if (portalBusy) return;
+    var codigo = portalNormalizar(portalPassword.value);
+    if (!codigo) { portalMsg.textContent = 'Escribe la contraseña que aparece debajo del QR.'; return; }
+    if (!(window.crypto && window.crypto.subtle && window.fetch && window.TextEncoder)) {
+      portalMsg.textContent = 'Este navegador no puede abrir el vídeo. Prueba con Safari o Chrome actualizados.';
+      return;
+    }
+    portalBusy = true;
+    portalUnlock.disabled = true;
+    portalUnlock.textContent = 'Abriendo…';
+    portalMsg.textContent = '';
+    abrirVideoCifrado(codigo).then(function (datos) {
+      if (portalVideo.src.indexOf('blob:') === 0) URL.revokeObjectURL(portalVideo.src);
+      portalBlob = new Blob([datos], { type: 'video/mp4' });
+      portalVideo.src = URL.createObjectURL(portalBlob);
+      openModal(videoModal);
+      portalVideo.play().catch(function () {});
+    }).catch(function (e) {
+      portalMsg.textContent = (e && e.message === 'no-existe')
+        ? 'No encontramos ningún vídeo con esta contraseña. Revisa las letras debajo del QR. Cada vídeo se guarda 30 días.'
+        : 'No se ha podido abrir el vídeo. Comprueba la conexión y vuelve a intentarlo.';
+    }).then(function () {
+      portalBusy = false;
+      portalUnlock.disabled = false;
+      portalUnlock.textContent = 'Desbloquear vídeo';
+    });
+  }
+  portalUnlock.addEventListener('click', desbloquearVideo);
+  portalPassword.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); desbloquearVideo(); }
   });
+
+  // Guardar el vídeo: en el móvil abre el menú de compartir (en iPhone, «Guardar vídeo»);
+  // en el ordenador lo descarga como archivo.
+  function descargarVideo() {
+    var a = document.createElement('a');
+    a.href = portalVideo.src;
+    a.download = 'Niu&Nos_mensaje.mp4';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    showToast('Vídeo guardado.');
+  }
+  function guardarVideo() {
+    if (!portalBlob) return;
+    var archivo = null;
+    try { archivo = new File([portalBlob], 'Niu&Nos_mensaje.mp4', { type: 'video/mp4' }); } catch (e) {}
+    var movil = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (movil && archivo && navigator.canShare && navigator.canShare({ files: [archivo] })) {
+      navigator.share({ files: [archivo] }).catch(function (e) {
+        if (!e || e.name !== 'AbortError') descargarVideo();
+      });
+      return;
+    }
+    descargarVideo();
+  }
 
   // Paso 1: tras ver el vídeo → ¿descargar?
   function goToDownloadStep() {
@@ -2151,6 +2257,38 @@
     closeModal(videoModal);
     openModal(downloadModal);
   }
+  // El reproductor se adapta al vídeo: horizontal más ancho; en el móvil, botón para verlo en horizontal.
+  var videoBar = document.getElementById('video-bar');
+  var esTactil = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  portalVideo.addEventListener('loadedmetadata', function () {
+    var horizontal = portalVideo.videoWidth > portalVideo.videoHeight;
+    videoModal.classList.toggle('is-landscape', horizontal);
+    videoModal.classList.toggle('is-portrait', !horizontal);
+    videoBar.hidden = !(horizontal && esTactil);
+  });
+  document.getElementById('video-rotate').addEventListener('click', function () {
+    var caja = videoModal.querySelector('.modal-video');
+    if (caja.requestFullscreen && screen.orientation && screen.orientation.lock) {
+      // Android: pantalla completa y giro a horizontal
+      caja.requestFullscreen().then(function () { return screen.orientation.lock('landscape'); }).catch(function () {});
+    } else if (portalVideo.webkitEnterFullscreen) {
+      // iPhone: Safari no deja girar la pantalla desde la web; abre su reproductor a pantalla completa
+      showToast('Gira el móvil para verlo en horizontal.');
+      portalVideo.webkitEnterFullscreen();
+    } else if (portalVideo.requestFullscreen) {
+      portalVideo.requestFullscreen().catch(function () {});
+    }
+  });
+  function salirPantallaCompleta() {
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+  }
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
+      try { screen.orientation.unlock(); } catch (e) {}
+    }
+  });
+  portalVideo.addEventListener('ended', salirPantallaCompleta);
+  document.getElementById('video-modal-close').addEventListener('click', salirPantallaCompleta);
   portalVideo.addEventListener('ended', goToDownloadStep);
   document.getElementById('video-modal-close').addEventListener('click', goToDownloadStep);
 
@@ -2161,7 +2299,7 @@
   }
   document.getElementById('download-modal-close').addEventListener('click', goToSurveyInvite);
   document.getElementById('download-yes').addEventListener('click', function () {
-    showToast('Vídeo descargado (demo).');
+    guardarVideo();
     goToSurveyInvite();
   });
   document.getElementById('download-no').addEventListener('click', goToSurveyInvite);
